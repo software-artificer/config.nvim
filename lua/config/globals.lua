@@ -25,6 +25,8 @@ vim.opt.cursorline = true
 vim.opt.fillchars = 'diff:'
 -- Disable the use of swapfiles
 vim.opt.swapfile = false
+-- Disable modelines
+vim.opt.modeline = false
 
 -- Configure diagnostic options
 vim.diagnostic.config({
