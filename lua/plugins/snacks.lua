@@ -1,6 +1,6 @@
 return {
   'folke/snacks.nvim',
-  version = '^2.31',
+  version = '^2.32',
   lazy = false,
   opts = {
     picker = {
