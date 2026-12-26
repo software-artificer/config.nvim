@@ -1,6 +1,6 @@
 local have_lsp = vim.fn.executable('rust-analyzer') == 1
 local have_dap = vim.fn.executable('lldb-dap') == 1
-local have_taplo = vim.fn.executable('taplo') == 1
+local have_tombi = vim.fn.executable('tombi') == 1
 local rust_opts = nil
 
 vim.g.rustaceanvim = function()
@@ -29,7 +29,7 @@ return {
   dir = vim.fn.stdpath('config') .. '/lua/user/lang/rust/',
   opts = {
     debugger = { enabled = have_dap },
-    taplo = { enabled = have_taplo },
+    tombi = { enabled = have_tombi },
   },
   cond = have_lsp,
   dependencies = {
@@ -49,8 +49,8 @@ return {
     local wk = require('which-key')
     local rust_diag = require('rustaceanvim.commands.diagnostic')
 
-    if opts.taplo and opts.taplo.enabled then
-      vim.lsp.enable('taplo')
+    if opts.tombi and opts.tombi.enabled then
+      vim.lsp.enable('tombi')
     end
 
     local augroup = vim.api.nvim_create_augroup('lang:rust', { clear = true })
